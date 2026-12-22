@@ -1,7 +1,7 @@
 # Projectless Application
 
 This repository shows how JeKa builds, tests, runs and dockerizes an application without a project structure
-and with almost no build configuration, using the `base` KBean.
+and with almost no build configuration, using the `jekasrc` KBean.
 
 The application is a command-line tool that lists the OpenJDK distributions known by
 [foojay-disco](https://foojay.io/today/disco-api-helping-you-to-find-any-openjdk-distribution/), by calling the
@@ -60,8 +60,8 @@ docker run --rm demo-base-application:latest temurin
 
 ## How it works
 
-- [jeka.properties](jeka.properties): sets the JeKa and Java versions, and makes `base` the default KBean, so
-  `jeka test` means `jeka base: test`.
+- [jeka.properties](jeka.properties): sets the JeKa and Java versions, and makes `jekasrc` the default KBean, so
+  `jeka test` means `jeka jekasrc: test`.
 - [jeka-src](jeka-src): holds sources and tests. Dependencies are declared in the code with `@JkDep`,
   as in [Main.java](jeka-src/app/Main.java).
 - By convention, the [_dev](jeka-src/_dev) package (and its sub-packages) holds code and dependencies that are
@@ -73,6 +73,6 @@ configuration: only the dependencies need to move to a `jeka.project.deps` file.
 ## Links
 
 - [Build a codebase](https://jeka-dev.github.io/jeka/tutorials/build-base/)
-- [base KBean](https://jeka-dev.github.io/jeka/reference/kbeans-base/)
+- [jekasrc KBean](https://jeka-dev.github.io/jeka/reference/kbeans-jekasrc/)
 - [docker KBean](https://jeka-dev.github.io/jeka/reference/kbeans-docker/)
 - [Source-runnable applications](https://jeka-dev.github.io/jeka/tutorials/source-runnable-apps/)
